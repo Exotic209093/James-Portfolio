@@ -11,7 +11,8 @@ const formatDay = (iso: string) =>
 /**
  * The name arrives as source code and renders into display type, the way
  * Docify turns markup into a page. The finished frame is the server HTML;
- * the render pass is CSS only and plays once per visit.
+ * the render pass is CSS only and plays once per visit. It moves transforms
+ * only, so it stays smooth while the page hydrates underneath it.
  */
 export default function RenderHero({
   projectCount,
@@ -32,12 +33,16 @@ export default function RenderHero({
         </p>
         <HeroName>
           <span className={s.renderOut}>
-            <span>{firstName}</span> <span>{rest.join(' ')}</span>
+            <span className={s.renderInk}>
+              <span>{firstName}</span> <span>{rest.join(' ')}</span>
+            </span>
           </span>
           <span className={s.renderSrc} aria-hidden="true">
-            <span className={s.tag}>&lt;h1&gt;</span>
-            {siteConfig.name}
-            <span className={s.tag}>&lt;/h1&gt;</span>
+            <span className={s.renderInk}>
+              <span className={s.tag}>&lt;h1&gt;</span>
+              {siteConfig.name}
+              <span className={s.tag}>&lt;/h1&gt;</span>
+            </span>
           </span>
           <span className={s.renderScan} aria-hidden="true" />
         </HeroName>

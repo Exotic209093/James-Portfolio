@@ -2,13 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Registered so scroll-driven keyframes can interpolate them smoothly. */
-@property --p {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 100%;
-}
-
 /* Where the exhibition's light sits; it eases towards a fine pointer. */
 @property --mx {
   syntax: '<percentage>';

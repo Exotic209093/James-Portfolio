@@ -192,7 +192,7 @@
   width: 100%;
 }
 
-.renderOut > span {
+.renderOut .renderInk > span {
   display: inline;
 }
 
@@ -213,7 +213,7 @@
     line-height: 0.96;
   }
 
-  .render .renderOut > span {
+  .render .renderOut .renderInk > span {
     display: block;
   }
 
@@ -230,42 +230,64 @@
   max-width: 100%;
   margin: 0;
   padding-block: 0.06em 0.12em;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .renderBox > * {
   grid-area: 1 / 1;
 }
 
+/*
+ * The render pass is built from transforms only, so it runs on the compositor
+ * and keeps moving while hydration holds the main thread. Each layer is a
+ * horizontal window (`.renderOut`, `.renderSrc`) sliding across the full width
+ * of the name, with its contents (`.renderInk`) sliding the opposite way so the
+ * type itself stays still. The finished frame needs no animation: the output
+ * window sits in place and the source window waits off to the right.
+ */
+.renderOut,
+.renderSrc {
+  overflow-x: clip;
+  white-space: nowrap;
+}
+
+.renderInk {
+  display: block;
+}
+
 .renderOut {
   font: 640 var(--render-size) / 1 var(--font-sans);
   font-stretch: 125%;
   letter-spacing: -0.035em;
-  white-space: nowrap;
-  clip-path: inset(-20% calc(100% - var(--p)) -20% 0);
 }
 
 .renderSrc {
   color: var(--muted);
   font: 400 calc(var(--render-size) * 0.43) / 1 var(--font-mono);
-  white-space: nowrap;
-  clip-path: inset(-20% 0 -20% var(--p));
+  transform: translateX(100%);
 }
 
 .tag {
   color: var(--house);
 }
 
+/* A full-width layer whose left edge carries the scan line. */
 .renderScan {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.renderScan::before {
+  content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  left: var(--p);
+  left: -1px;
   width: 2px;
-  margin-left: -1px;
   background: var(--house);
   box-shadow: 0 0 22px 1px color-mix(in oklab, var(--house) 45%, transparent);
-  opacity: 0;
 }
 
 .renderSub {
@@ -317,11 +339,30 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :global(html:not(.calm-motion):not(.hero-seen)) .renderBox {
-    animation: render-pass 1.5s var(--ease) 0.2s both;
+    --pass: 1.5s;
+    --pass-delay: 0.2s;
+  }
+
+  :global(html:not(.calm-motion):not(.hero-seen)) .renderOut {
+    animation: window-in var(--pass) var(--ease) var(--pass-delay) both;
+  }
+
+  :global(html:not(.calm-motion):not(.hero-seen)) .renderOut .renderInk {
+    animation: ink-in var(--pass) var(--ease) var(--pass-delay) both;
+  }
+
+  :global(html:not(.calm-motion):not(.hero-seen)) .renderSrc {
+    animation: window-out var(--pass) var(--ease) var(--pass-delay) both;
+  }
+
+  :global(html:not(.calm-motion):not(.hero-seen)) .renderSrc .renderInk {
+    animation: ink-out var(--pass) var(--ease) var(--pass-delay) both;
   }
 
   :global(html:not(.calm-motion):not(.hero-seen)) .renderScan {
-    animation: scan-fade 1.5s linear 0.2s both;
+    animation:
+      window-out var(--pass) var(--ease) var(--pass-delay) both,
+      scan-fade var(--pass) linear var(--pass-delay) both;
   }
 
   /* Rises alongside the render pass rather than after it, so the intro text
@@ -334,20 +375,67 @@
 /* Replay on hover or tap (components/home/HeroName.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   :global(html:not(.calm-motion)) .renderBox.replay {
-    animation: render-pass 1.15s var(--ease) both;
+    --pass: 1.15s;
   }
 
-  :global(html:not(.calm-motion)) .renderBox.replay .renderScan {
-    animation: scan-fade 1.15s linear both;
+  :global(html:not(.calm-motion)) .replay .renderOut {
+    animation: window-in var(--pass) var(--ease) both;
+  }
+
+  :global(html:not(.calm-motion)) .replay .renderOut .renderInk {
+    animation: ink-in var(--pass) var(--ease) both;
+  }
+
+  :global(html:not(.calm-motion)) .replay .renderSrc {
+    animation: window-out var(--pass) var(--ease) both;
+  }
+
+  :global(html:not(.calm-motion)) .replay .renderSrc .renderInk {
+    animation: ink-out var(--pass) var(--ease) both;
+  }
+
+  :global(html:not(.calm-motion)) .replay .renderScan {
+    animation:
+      window-out var(--pass) var(--ease) both,
+      scan-fade var(--pass) linear both;
   }
 }
 
-@keyframes render-pass {
+/* Paired keyframes: a window and its ink always move by equal and opposite
+ * amounts, because they share a duration, delay and easing. */
+@keyframes window-in {
   from {
-    --p: 0%;
+    transform: translateX(-100%);
   }
   to {
-    --p: 100%;
+    transform: none;
+  }
+}
+
+@keyframes ink-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes window-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ink-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-100%);
   }
 }
 
