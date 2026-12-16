@@ -34,6 +34,7 @@ export const sitePages = [
   { name: 'Work', href: '/projects' },
   { name: 'About', href: '/about' },
   { name: 'Everfrost', href: '/everfrost' },
+  { name: 'Maya', href: '/maya' },
   { name: 'Open source', href: '/open-source' },
   { name: 'Certifications', href: '/certifications' },
   { name: 'Contact', href: '/contact' },
