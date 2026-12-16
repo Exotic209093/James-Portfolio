@@ -155,8 +155,18 @@ try {
     await open('/', viewport)
 
     await check(`${label}: hero name finishes its render pass`, async () => {
-      const progress = await evaluate(`getComputedStyle(document.getElementById('hero-name')).getPropertyValue('--p').trim()`)
-      assert.equal(progress, '100%')
+      // Finished frame: the rendered name sits in place and the source layer has slid out of the box.
+      const frame = await evaluate(`(() => {
+        const heading = document.getElementById('hero-name')
+        const [output, source] = heading.children
+        const box = heading.getBoundingClientRect()
+        return {
+          running: heading.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
+          outputOffset: Math.abs(Math.round(output.getBoundingClientRect().left - box.left)),
+          sourceVisible: Math.max(0, Math.round(box.right - source.getBoundingClientRect().left)),
+        }
+      })()`)
+      assert.deepEqual(frame, { running: 0, outputOffset: 0, sourceVisible: 0 })
     })
     await screenshot(`${label}-home-hero`)
 
