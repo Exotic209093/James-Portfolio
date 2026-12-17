@@ -4,7 +4,12 @@ export const projectArt: Record<string, { accent: string; label: string; kind?: 
   docify: { accent: '#edb585', label: 'Native rendering' },
   'infinity-dox': { accent: '#8baaff', label: 'Documents at scale' },
   everfrost: { accent: '#a8dfeb', label: 'My own company' },
-  'thrift-map': { accent: '#f2c14e', label: 'Second-hand, mapped' },
+  'thrift-map': {
+    accent: '#f2c14e',
+    label: 'Second-hand, mapped',
+    kind: 'App screenshots',
+    alt: 'Three Thrift Map screens from Google Play: the places feed, the map of charity shops and boot sales, and a place’s details.',
+  },
   'the-loft-zante': { accent: '#f1bc91', label: 'A Mediterranean evening' },
   'file-insights': { accent: '#c5b5f6', label: 'Look beneath the surface' },
   'infinite-idea': { accent: '#d3b9fb', label: 'Space for an idea' },
