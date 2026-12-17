@@ -1,6 +1,6 @@
 // Concept artwork, not product screenshots. Thrift Map's cover is composed from
-// its real Google Play screenshots.
-export const projectArt: Record<string, { accent: string; label: string }> = {
+// its real Google Play screenshots, and Maya's from three ads Maya made in its benchmark.
+export const projectArt: Record<string, { accent: string; label: string; kind?: string; alt?: string }> = {
   docify: { accent: '#edb585', label: 'Native rendering' },
   'infinity-dox': { accent: '#8baaff', label: 'Documents at scale' },
   everfrost: { accent: '#a8dfeb', label: 'My own company' },
@@ -19,6 +19,12 @@ export const projectArt: Record<string, { accent: string; label: string }> = {
   'salesforce-spreadsheet-formatter': {
     accent: '#e9c189',
     label: 'From messy to ready',
+  },
+  maya: {
+    accent: '#b8a7f2',
+    label: 'An AI employee, measured',
+    kind: 'Made by Maya',
+    alt: 'Three Meta ads for Fernlight that Maya made in the benchmark: the tablet comparison, the Refill Club and the launch offer.',
   },
   'ai-email-triage-automation': {
     accent: '#a0c9e8',

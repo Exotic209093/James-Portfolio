@@ -54,7 +54,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         <figure className={styles.hero}>
           <Image
             src={project.image}
-            alt={`${project.title} editorial concept artwork`}
+            alt={art.alt ?? `${project.title} editorial concept artwork`}
             fill
             preload
             fetchPriority="high"
@@ -64,7 +64,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           <div className={styles.imageShade} />
           <span className={styles.heroStatus}>{project.status}</span>
           <figcaption>
-            Concept artwork <span> / {art.label}</span>
+            {art.kind ?? 'Concept artwork'} <span> / {art.label}</span>
           </figcaption>
         </figure>
       </ViewTransition>

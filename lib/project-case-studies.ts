@@ -114,6 +114,34 @@ export const projectCaseStudies: Partial<Record<string, ProjectCaseStudy>> = {
       { label: 'Everfrost Vault: how it works, limits and pricing', href: 'https://everfrost.app/everfrost-vault/' },
     ],
   },
+  maya: {
+    reviewedAt: '2026-12-17',
+    problem: 'Viktor raised money on the idea of an AI employee, but it has no model of its own: it is a well-built harness around Claude and GPT. If the quality comes from the process around the model, that process can be rebuilt, measured and improved. I wanted to find out whether one person could build an AI employee that does better work on the same model.',
+    role: 'I built Maya on my own: the agent platform on the Claude Agent SDK, its skills, the review gate, the benchmark and its judging, and the public hosting.',
+    decisions: [
+      {
+        title: 'Measure it blind, on the same model',
+        detail: 'Maya, Viktor and plain Claude Code got the same brief, the same brand files and the same model, Claude Opus 5.5 at medium effort. Every output was anonymised and scored by two AI judges, Claude Fable and GPT, so the difference had to come from the process.',
+      },
+      {
+        title: 'Nothing is handed over unreviewed',
+        detail: 'A second model with a fresh context checks every deliverable before it reaches me. Together with fixes to the skills, that lifted Maya’s benchmark average from 40.5 to 43.2.',
+      },
+      {
+        title: 'Let anyone try it without trusting me with their key',
+        detail: 'The public version keeps each visitor’s key sealed in a gateway that adds it to their model requests, so the key never enters their workspace. Each workspace runs in its own gVisor sandbox with no internet access and its own disk quota.',
+      },
+    ],
+    outcome: 'Maya scored 40.5 to Viktor’s 34.0 out of 50 on a Meta ad set and 43.0 to 41.5 on a launch email sequence. Across twelve judged tasks it averaged 43.2, against 39.5 for plain Claude Code on the same model. The public demo is live at maya.james-c.app.',
+    boundary: 'Viktor ran two tasks before my credits ran out, and it was much faster: about 6 minutes for the ad set. The judges are AI models, not people, and every result is one run. The repository is private.',
+    contactLabel: 'Talk about AI agents',
+    contactPrompt: 'Tell me what work you would hand to an AI employee, and what would have to be true before you trusted its output.',
+    relatedProjectIds: ['ai-email-triage-automation', 'everfrost'],
+    sources: [
+      { label: 'The full side by side with Viktor', href: '/maya' },
+      { label: 'Try Maya with your own Anthropic key', href: 'https://maya.james-c.app' },
+    ],
+  },
   'the-loft-zante': {
     reviewedAt: '2026-09-27',
     problem: 'A hospitality website needs to help visitors picture the venue and answer practical questions quickly: what is on the menu, what is happening, and how to get there. I brought those needs together in one responsive website for The Loft Zante.',
