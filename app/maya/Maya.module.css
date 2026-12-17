@@ -1,0 +1,121 @@
+/* The Maya benchmark page: side-by-side ads, score bars, bullet lists. */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 28px);
+  align-items: start;
+}
+
+.col {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.tag.mine .dot {
+  background: var(--house);
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ink-raised);
+}
+
+/* Story ads are 9:16; keep them from towering over the page. */
+.tall {
+  max-width: 400px;
+}
+
+.note {
+  border-left: 2px solid var(--line);
+  padding-left: 14px;
+  color: var(--paper);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.note.mine {
+  border-left-color: var(--house);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 3.5rem;
+  gap: 14px;
+  align-items: center;
+}
+
+.track {
+  height: 28px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+}
+
+.fill.mine {
+  background: var(--house);
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.list li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--house);
+}
+
+.list.warn li::before {
+  background: #e2b55c;
+}
+
+.list strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .note {
+    font-size: 0.9rem;
+  }
+}
