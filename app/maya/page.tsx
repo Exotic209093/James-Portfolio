@@ -82,8 +82,8 @@ export default function MayaPage() {
             lede="An AI employee I built that runs on my own PC. I gave it and Viktor, the hosted AI employee, the same brief, the same brand files and the same model, then had two judges score the work blind."
           >
             <ButtonLink href="#side-by-side">See the side by side</ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
-              Get in touch
+            <ButtonLink href="https://maya.james-c.app" variant="outline">
+              Try Maya with your own key
             </ButtonLink>
           </PageIntro>
 
@@ -259,7 +259,10 @@ export default function MayaPage() {
           <div className={`${s.closing} reveal`}>
             <p>An AI employee is a process, not a model. And process can be built, measured and improved.</p>
             <div className={s.actions}>
-              <ButtonLink href="/contact" variant="primary">
+              <ButtonLink href="https://maya.james-c.app" variant="primary">
+                Try Maya
+              </ButtonLink>
+              <ButtonLink href="/contact" variant="outline">
                 Talk to me about it
               </ButtonLink>
               <ButtonLink href="/projects" variant="outline">

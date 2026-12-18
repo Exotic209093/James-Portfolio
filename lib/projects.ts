@@ -624,6 +624,35 @@ const allProjects: Project[] = [
     track: 'tooling',
   },
   {
+    id: 'maya',
+    title: 'Maya',
+    description:
+      'An AI employee I built on the Claude Agent SDK. Benchmarked blind against Viktor on the same brief and model, it scored higher on both tasks Viktor ran. Anyone can try it with their own Anthropic key.',
+    longDescription:
+      'Maya does a piece of work handed over in a web app and hands back finished files: ads, documents, spreadsheets, short films. It has a skill for each kind of deliverable, reads the brand files before it starts, looks at every image it renders, and nothing reaches me until a second model with a fresh context has reviewed it. Anything that leaves the machine waits for approval. I benchmarked it blind against Viktor, a funded hosted AI employee, and against plain Claude Code, with two AI judges scoring anonymised work. A public version runs at maya.james-c.app, where each visitor brings their own key and gets an isolated sandbox.',
+    category: 'AI Agent · Product Engineering',
+    status: 'Public demo live',
+    role: 'Designed and built the agent platform, its skills, the review gate and the benchmark, and the public hosting with isolated sandboxes.',
+    highlights: [
+      'Scored 40.5 to Viktor’s 34.0 out of 50 on a Meta ad set, and 43.0 to 41.5 on a launch email sequence, judged blind by Claude and GPT.',
+      'A review gate, a second model with a fresh context checking every deliverable, lifted the benchmark average from 40.5 to 43.2.',
+      'Public sign-up at maya.james-c.app: visitors’ keys are sealed and never enter their workspace, which runs in its own gVisor sandbox with no internet access.',
+    ],
+    image: '/projects/art/maya.webp',
+    tech: ['Claude Agent SDK', 'TypeScript', 'Bun', 'React', 'Docker', 'gVisor'],
+    techStack: [
+      { category: 'Agent', items: ['Claude Agent SDK', 'Skills', 'Review gate', 'Approval guards', 'MCP tools'] },
+      { category: 'Application', items: ['Bun', 'TypeScript', 'React', 'SQLite', 'Server-sent events'] },
+      { category: 'Hosting', items: ['Docker', 'gVisor', 'Caddy', 'AES-GCM sealed keys', 'Per-visitor quotas'] },
+      { category: 'Evaluation', items: ['Blind benchmark', 'Claude and GPT judges', 'Twelve tasks', 'Anonymised outputs'] },
+    ],
+    live: 'https://maya.james-c.app',
+    liveLabel: 'Try Maya',
+    featured: true,
+    date: '2026-12-17',
+    track: 'ai',
+  },
+  {
     id: 'ai-email-triage-automation',
     title: 'AI Email Triage Automation',
     description:
